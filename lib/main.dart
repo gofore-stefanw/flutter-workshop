@@ -47,9 +47,12 @@ class DeviceList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      spacing: 20,
-      children: [for (final item in items) DeviceListItem(name: item)],
+    return ListView.separated(
+      itemCount: items.length,
+      separatorBuilder: (context, index) => const SizedBox(height: 20),
+      itemBuilder: (context, index) {
+        return DeviceListItem(name: items[index]);
+      },
     );
   }
 }
