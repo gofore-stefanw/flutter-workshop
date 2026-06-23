@@ -4,8 +4,21 @@ void main() {
   runApp(const MainApp());
 }
 
-class MainApp extends StatelessWidget {
+class MainApp extends StatefulWidget {
   const MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+  final List<String> _items = ['Item 1', 'Item 2', 'Item 3'];
+
+  void _addItem() {
+    setState(() {
+      _items.add('Item ${_items.length + 1}');
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,8 +28,12 @@ class MainApp extends StatelessWidget {
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(32.0),
-            child: DeviceList(),
+            child: DeviceList(items: _items),
           ),
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: _addItem,
+          child: const Icon(Icons.add),
         ),
       ),
     );
@@ -24,17 +41,15 @@ class MainApp extends StatelessWidget {
 }
 
 class DeviceList extends StatelessWidget {
-  const DeviceList({super.key});
+  const DeviceList({super.key, required this.items});
+
+  final List<String> items;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       spacing: 20,
-      children: [
-        DeviceListItem(name: 'Item1'),
-        DeviceListItem(name: 'Item2'),
-        DeviceListItem(name: 'Item3'),
-      ],
+      children: [for (final item in items) DeviceListItem(name: item)],
     );
   }
 }
