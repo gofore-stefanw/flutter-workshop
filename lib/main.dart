@@ -1,3 +1,4 @@
+import 'package:device_management/pages/cycling_page.dart';
 import 'package:device_management/pages/indoor_boulder_page.dart';
 import 'package:device_management/pages/outdoor_boulder_page.dart';
 import 'package:flutter/material.dart';
@@ -33,10 +34,25 @@ class NavMenu extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
                 spacing: 16.0,
-                children: const [
-                  NavigationItem(text: "Indoor-Bouldering"),
-                  NavigationItem(text: "Outdoor-Bouldering"),
-                  NavigationItem(text: "Cycling"),
+                children: [
+                  NavigationItem(
+                    text: "Indoor-Bouldering",
+                    route: MaterialPageRoute(
+                      builder: (context) => IndoorBoulderPage(),
+                    ),
+                  ),
+                  NavigationItem(
+                    text: "Outdoor-Bouldering",
+                    route: MaterialPageRoute(
+                      builder: (context) => OutdoorBoulderPage(),
+                    ),
+                  ),
+                  NavigationItem(
+                    text: "Cycling",
+                    route: MaterialPageRoute(
+                      builder: (context) => CyclingPage(),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -48,17 +64,18 @@ class NavMenu extends StatelessWidget {
 }
 
 class NavigationItem extends StatelessWidget {
-  const NavigationItem({super.key, required this.text});
+  const NavigationItem({super.key, required this.text, required this.route});
 
   final String text;
+
+  final MaterialPageRoute route;
 
   @override
   Widget build(BuildContext context) {
     const textStyle = TextStyle(fontSize: 18, color: Colors.black);
     return GestureDetector(
       onTap: () {
-        // Handle navigation here
-        print("Tapped on $text");
+        Navigator.of(context).push(route);
       },
       child: Card(
         child: Padding(

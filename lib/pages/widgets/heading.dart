@@ -13,15 +13,22 @@ class Heading extends StatelessWidget {
         color: Colors.grey.shade700,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 16.0),
-          child: Center(
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
+          child: Row(
+            children: [
+              IconButton(
+                onPressed: () => {Navigator.of(context).pop()},
+                icon: Icon(Icons.arrow_back),
                 color: Colors.white,
               ),
-            ),
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+            ],
           ),
         ),
       ),
